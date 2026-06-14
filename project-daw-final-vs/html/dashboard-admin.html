@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PowerZone Gym – Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --purple: #7B2CBF; --bg: #0F0F0F; --panel: #1A1A1A; --text: #FFFFFF; --muted: #CCCCCC; --shadow: 0 20px 40px rgba(0,0,0,0.6); --radius: 1.25rem; }
+    body { font-family: 'Poppins', sans-serif; background: radial-gradient(1200px 600px at 20% 0%, rgba(123,44,191,0.18), transparent 65%), var(--bg); color: var(--text); line-height: 1.5; }
+    .dashboard-wrapper { max-width: 1380px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+    .mini-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; }
+    .brand-badge { width: 42px; height: 42px; background: linear-gradient(135deg, var(--purple), rgba(123,44,191,0.4)); border-radius: 14px; display: grid; place-items: center; }
+    .nav-links-dash { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+    .nav-links-dash a { color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500; font-size: 0.85rem; }
+    .nav-links-dash a:hover { color: var(--purple); }
+    .logout-btn { background: rgba(220,53,69,0.2); border: 1px solid #dc3545; padding: 0.5rem 1.2rem; border-radius: 40px; font-weight: 600; cursor: pointer; color: white; }
+    .dashboard-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
+    @media (max-width: 900px) { .dashboard-grid { grid-template-columns: 1fr; } }
+    .card-dash { background: rgba(26,26,26,0.7); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.07); border-radius: var(--radius); padding: 1.6rem; box-shadow: var(--shadow); }
+    .section-title { font-size: 1.6rem; font-weight: 700; margin-bottom: 1.2rem; border-left: 4px solid var(--purple); padding-left: 1rem; }
+    .welcome-banner { background: linear-gradient(135deg, rgba(123,44,191,0.2), rgba(123,44,191,0.05)); border-radius: 1rem; padding: 1rem; margin-bottom: 1.5rem; text-align: center; border: 1px solid rgba(123,44,191,0.3); }
+    .stat-number { font-size: 2.5rem; font-weight: 800; color: #7B2CBF; }
+    .user-table { width: 100%; border-collapse: collapse; }
+    .user-table th, .user-table td { padding: 0.8rem; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .user-table th { color: #aaa; font-weight: 600; }
+    .delete-btn { background: rgba(220,53,69,0.2); border: 1px solid #dc3545; padding: 0.3rem 0.8rem; border-radius: 1rem; cursor: pointer; color: #f87171; font-size: 0.7rem; }
+    .delete-btn:hover { background: rgba(220,53,69,0.5); color: white; }
+    .footer-dash { margin-top: 2rem; text-align: center; font-size: 0.75rem; color: #aaa; }
+  </style>
+</head>
+<body>
+
+<div class="dashboard-wrapper">
+  <div class="mini-nav">
+    <div class="brand"><div class="brand-badge">PZ</div><div>PowerZone Gym<br><span>Admin Dashboard</span></div></div>
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <div class="nav-links-dash">
+        <a href="index.html">🏠 Home</a>
+        <a href="equipment.html">💪 Equipment</a>
+        <a href="coaches.html">👨‍🏫 Coaches</a>
+        <a href="nutrition.html">🥗 Nutrition</a>
+        <a href="emergency.html">🚨 Emergency</a>
+        <a href="about.html">📖 About</a>
+      </div>
+      <button id="logoutBtn" class="logout-btn">🚪 Logout</button>
+    </div>
+  </div>
+
+  <div class="welcome-banner">
+    <h2>Admin Dashboard 👑</h2>
+    <p>Manage users, view system statistics, and oversee the entire platform.</p>
+  </div>
+
+  <div class="dashboard-grid">
+    <div class="card-dash">
+      <h2 class="section-title">📊 System Stats</h2>
+      <div style="text-align: center;">
+        <div><div class="stat-number" id="totalMembers">0</div><span>Total Members</span></div>
+        <div style="margin-top: 1rem;"><div class="stat-number" id="totalCoaches">0</div><span>Total Coaches</span></div>
+        <div style="margin-top: 1rem;"><div class="stat-number" id="activeSubscriptions">0</div><span>Active Subscriptions</span></div>
+      </div>
+    </div>
+
+    <div class="card-dash">
+      <h2 class="section-title">💰 Revenue</h2>
+      <div style="text-align: center;">
+        <div><div class="stat-number" id="monthlyRevenue">$0</div><span>Monthly Revenue</span></div>
+        <div style="margin-top: 1rem;"><div class="stat-number" id="yearlyRevenue">$0</div><span>Yearly Revenue</span></div>
+        <div style="margin-top: 1rem;"><div class="stat-number">⭐ 4.9</div><span>Avg Rating</span></div>
+      </div>
+    </div>
+
+    <div class="card-dash">
+      <h2 class="section-title">🎯 Quick Actions</h2>
+      <button onclick="location.href='login.html'" style="width:100%; margin-bottom:0.5rem; background:#7B2CBF; border:none; padding:0.7rem; border-radius:1rem; color:white; cursor:pointer;">➕ Add New Member</button>
+      <button onclick="alert('Feature coming soon')" style="width:100%; margin-bottom:0.5rem; background:rgba(123,44,191,0.3); border:1px solid #7B2CBF; padding:0.7rem; border-radius:1rem; color:white; cursor:pointer;">📊 Export Reports</button>
+      <button onclick="location.reload()" style="width:100%; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); padding:0.7rem; border-radius:1rem; color:white; cursor:pointer;">🔄 Refresh Data</button>
+    </div>
+  </div>
+
+  <div class="card-dash" style="margin-top: 1.5rem;">
+    <h2 class="section-title">👥 Manage Users</h2>
+    <div style="overflow-x: auto;">
+      <table class="user-table" id="usersTable">
+        <thead>
+          <tr><th>Role</th><th>Name</th><th>Email</th><th>Plan / Specialization</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="usersTableBody">
+          <tr><td colspan="5" style="text-align: center;">Loading users...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="footer-dash">PowerZone Gym • Admin Control Panel • Manage all users</div>
+</div>
+
+<script>
+  let allUsers = [];
+  const POWERZONE_ACCOUNTS_KEY = 'powerzone_accounts';
+
+  function readAccountsRegistry() {
+    try {
+      const raw = localStorage.getItem(POWERZONE_ACCOUNTS_KEY);
+      if (!raw) return [];
+      const arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function bootstrapAccountsFromLegacyUser() {
+    if (readAccountsRegistry().length > 0) return;
+    try {
+      const u = localStorage.getItem('powerzone_user');
+      if (!u) return;
+      const d = JSON.parse(u);
+      if (d && (d.role === 'member' || d.role === 'coach') && d.email) {
+        localStorage.setItem(POWERZONE_ACCOUNTS_KEY, JSON.stringify([d]));
+      }
+    } catch (e) {}
+  }
+
+  function loadAllUsers() {
+    bootstrapAccountsFromLegacyUser();
+    allUsers = readAccountsRegistry();
+    
+    const memberCount = allUsers.filter(u => u.role === 'member').length;
+    const coachCount = allUsers.filter(u => u.role === 'coach').length;
+    document.getElementById('totalMembers').innerText = memberCount;
+    document.getElementById('totalCoaches').innerText = coachCount;
+    
+    const simpleCount = allUsers.filter(u => u.plan === 'simple' || u.planType === 'simple').length;
+    const vipCount = allUsers.filter(u => u.plan === 'vip' || u.planType === 'vip').length;
+    document.getElementById('activeSubscriptions').innerText = simpleCount + vipCount;
+    
+    const monthlyRev = (simpleCount * 39) + (vipCount * 79);
+    document.getElementById('monthlyRevenue').innerText = `$${monthlyRev}`;
+    document.getElementById('yearlyRevenue').innerText = `$${monthlyRev * 12}`;
+    
+    renderUsersTable();
+  }
+
+  function renderUsersTable() {
+    const tbody = document.getElementById('usersTableBody');
+    if (allUsers.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align: center;">No users found</td></tr>';
+      return;
+    }
+    
+    tbody.innerHTML = '';
+    allUsers.forEach(user => {
+      const row = tbody.insertRow();
+      const roleCell = row.insertCell(0);
+      const nameCell = row.insertCell(1);
+      const emailCell = row.insertCell(2);
+      const detailCell = row.insertCell(3);
+      const actionCell = row.insertCell(4);
+      
+      roleCell.innerText = user.role === 'member' ? '👤 Member' : '👨‍🏫 Coach';
+      nameCell.innerText = user.fullName || user.name || 'N/A';
+      emailCell.innerText = user.email || 'N/A';
+      
+      if (user.role === 'member') {
+        detailCell.innerText = (user.planType || user.plan || 'SIMPLE').toUpperCase();
+      } else {
+        detailCell.innerText = user.specialization || 'Coach';
+      }
+      
+      const deleteBtn = document.createElement('button');
+      deleteBtn.innerText = 'Delete';
+      deleteBtn.className = 'delete-btn';
+      deleteBtn.onclick = () => {
+        if (!confirm(`Delete ${user.fullName || 'this user'}?`)) return;
+        const emailKey = (user.email || '').trim().toLowerCase();
+        const next = readAccountsRegistry().filter(function (a) {
+          return !((a.email || '').trim().toLowerCase() === emailKey && a.role === user.role);
+        });
+        localStorage.setItem(POWERZONE_ACCOUNTS_KEY, JSON.stringify(next));
+        try {
+          const cur = localStorage.getItem('powerzone_user');
+          if (cur) {
+            const c = JSON.parse(cur);
+            if ((c.email || '').trim().toLowerCase() === emailKey && c.role === user.role) {
+              localStorage.removeItem('powerzone_user');
+              localStorage.removeItem('powerzone_logged_in');
+              localStorage.removeItem('powerzone_role');
+              localStorage.removeItem('powerzone_user_name');
+              localStorage.removeItem('powerzone_user_email');
+            }
+          }
+        } catch (e) {}
+        loadAllUsers();
+      };
+      actionCell.appendChild(deleteBtn);
+    });
+  }
+
+  function logout() {
+    localStorage.removeItem('powerzone_logged_in');
+    localStorage.removeItem('powerzone_role');
+    localStorage.removeItem('powerzone_user_name');
+    localStorage.removeItem('powerzone_user_email');
+    window.location.href = 'login.html';
+  }
+
+  document.getElementById('logoutBtn')?.addEventListener('click', logout);
+  if (localStorage.getItem('powerzone_logged_in') !== 'true' || localStorage.getItem('powerzone_role') !== 'admin') {
+    window.location.href = 'login.html';
+  } else {
+    loadAllUsers();
+  }
+</script>
+</body>
+</html>

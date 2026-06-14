@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PowerZone Gym – Premium Fitness Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    /* Glass background effect */
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Poppins', Arial, sans-serif;
+      background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSI7UnZvXD4BWYiuISE3Xf1Z722QWxqRXxthxu_tBeF&s");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    /* Glass effect overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(8px);
+      z-index: -1;
+    }
+
+    /* Ensure container has proper z-index */
+    .container {
+      position: relative;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html"><div class="brand-badge">PZ</div><div>PowerZone Gym<br><span>Premium Fitness Club</span></div></a>
+      <input class="nav-toggle" type="checkbox" id="navToggle" />
+      <label class="hamburger" for="navToggle"><span></span></label>
+      <nav class="nav-links" id="mainNavbar">
+        <a class="active" href="index.html">Home</a>
+        <a href="equipment.html">Equipment</a>
+        <a href="coaches.html">Coaches</a>
+        <a href="nutrition.html">Nutrition</a>
+        <a href="emergency.html">Emergency</a>
+        <a href="about.html">About</a>
+        <a class="nav-cta" href="login.html">Login / Signup</a>
+      </nav>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="kicker fade-in"><i></i> <b>PowerZone</b> Elite Training Environment</div>
+      <h1 class="fade-in delay-1">Train Hard. Stay Strong.</h1>
+      <p class="fade-in delay-2">Premium equipment, professional coaching, and disciplined programming — built for adults who train with purpose.</p>
+      <div class="btn-row fade-in delay-3"><a class="btn btn-primary" href="login.html">Join Now</a><a class="btn btn-outline" href="equipment.html">Explore Programs</a></div>
+      <div class="hero-meta fade-in delay-4"><span>24/7 Access</span><span>Premium Machines</span><span>Coach-Led Programs</span></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container"><div class="section-head fade-in"><div><h2>Why Choose PowerZone</h2><p>Minimal distractions. Maximum results. A high-end club experience designed for serious training.</p></div></div>
+    <div class="grid grid-4">
+      <article class="card fade-in delay-1"><div class="card-icon">EQ</div><h3>Modern Equipment</h3><p>Commercial-grade machines and free weights maintained daily for peak performance.</p></article>
+      <article class="card fade-in delay-2"><div class="card-icon">CO</div><h3>Expert Coaches</h3><p>Certified professionals who build strength, confidence, and consistency.</p></article>
+      <article class="card fade-in delay-3"><div class="card-icon">NU</div><h3>Nutrition Plans</h3><p>Structured meal guidance for bulking, cutting, and clean maintenance.</p></article>
+      <article class="card fade-in delay-4"><div class="card-icon">24</div><h3>24/7 Access</h3><p>Train when you want — early, late, or anytime in between.</p></article>
+    </div></div>
+  </section>
+  <section class="section stats">
+    <div class="container"><div class="section-head fade-in"><div><h2>Results Backed by Numbers</h2><p>PowerZone is built around consistency, progression, and premium support.</p></div></div>
+    <div class="grid grid-4">
+      <div class="stat fade-in delay-1"><b>1500+</b><span>Members</span></div>
+      <div class="stat fade-in delay-2"><b>5</b><span>Professional Coaches</span></div>
+      <div class="stat fade-in delay-3"><b>50+</b><span>Machines</span></div>
+      <div class="stat fade-in delay-4"><b>10+</b><span>Years Experience</span></div>
+    </div></div>
+  </section>
+  <section class="section">
+    <div class="container"><div class="section-head fade-in"><div><h2>Member Testimonials</h2><p>Trusted by adults who want a premium environment and serious outcomes.</p></div></div>
+    <div class="grid grid-3">
+      <article class="card fade-in delay-1"><h3>"A real premium gym."</h3><p>Everything feels intentional — equipment, lighting, coaching. It's made for disciplined training.</p><div class="stars"><span class="star"></span><span class="star"></span><span class="star"></span><span class="star"></span><span class="star"></span></div><div class="person"><div class="avatar">MR</div><div><b>Marcus R.</b><br><small>Strength Program</small></div></div></article>
+      <article class="card fade-in delay-2"><h3>"Coaching is elite."</h3><p>My form improved fast. The plan was clean, progressive, and sustainable. Highly recommended.</p><div class="stars"><span class="star"></span><span class="star"></span><span class="star"></span><span class="star"></span><span class="star"></span></div><div class="person"><div class="avatar">ET</div><div><b>Emily T.</b><br><small>Strength & Endurance Program</small></div></div></article>
+      <article class="card fade-in delay-3"><h3>"I've never been stronger."</h3><p>Joining PowerZone changed my approach to fitness. The results speak for themselves.</p><div class="stars"><span class="star"></span><span class="star"></span><span class="star"></span><span class="star"></span><span class="star"></span></div><div class="person"><div class="avatar">JW</div><div><b>Jared W.</b><br><small>Strength Program</small></div></div></article>
+    </div></div>
+  </section>
+  <footer class="footer"><div class="container"><div class="footer-grid"><div><h3>PowerZone Gym</h3><p>Premium fitness club built for adults who train with intent.</p><div class="social"><a href="#">IG</a><a href="#">YT</a><a href="#">X</a></div></div><div><h3>Quick Links</h3><a href="index.html">Home</a><br><a href="login.html">Login / Signup</a><br><a href="equipment.html">Equipment</a><br><a href="coaches.html">Coaches</a><br><a href="nutrition.html">Nutrition</a><br><a href="emergency.html">Emergency</a><br><a href="about.html">About</a></div><div><h3>Contact</h3><small>Phone:</small><br><a href="#">+213 0774840492</a><br><small>Email:</small><br><a href="#">zacktrader100000@gmail.com</a><br><small>Location:</small><br><a href="#">constantine • ali mendjli UV5</a></div></div><div class="copyright"><span>© <b>PowerZone Gym</b>. All rights reserved.</span><span>Designed in a modern premium style.</span></div></div></footer>
+  <a class="to-top" href="#top">↑</a>
+  <script>
+
+  // هذه دالة (function) اسمها checkAndAddDashboardButton.
+// وظيفتها: تتحقق إذا كان المستخدم مسجل الدخول، وتعرض زر Dashboard المناسب حسب دوره، وتضيف زر Logout.
+
+    function checkAndAddDashboardButton() {
+      // ocalStorage هو مكان في المتصفح لتخزين بيانات المستخدم بشكل دائم.
+      // getItem('key') تجلب القيمة المخزنة باسم key
+
+      // جلب بيانات المستخدم من localStorage
+      const userData = localStorage.getItem('powerzone_user');
+      const isLoggedIn = localStorage.getItem('powerzone_logged_in');
+      const userRole = localStorage.getItem('powerzone_role');
+      // serData → بيانات المستخدم (مثلاً الاسم أو معرف الحساب).
+      // isLoggedIn → هل المستخدم مسجل الدخول؟ (يجب أن تكون 'true').
+      // userRole → دور المستخدم (member، coach، أو admin).
+
+
+// التحقق إذا كان المستخدم مسجل الدخول
+      if (userData && isLoggedIn === 'true') {
+       // يعني: إذا كان هناك بيانات مستخدم وisLoggedIn يساوي 'true'، نفعل التالي:
+       // حذف زر Login القديم.
+       // إضافة زر Dashboard المناسب.
+      // إضافة زر Logout.
+
+
+        // حذف زر Login القديم
+        const navbar = document.querySelector('.nav-links');
+        const existingLoginBtn = document.querySelector('a[href="login.html"]');
+        if (existingLoginBtn && !existingLoginBtn.classList.contains('dashboard-btn')) { existingLoginBtn.remove();
+
+          // ocument.querySelector('.nav-links') → يحصل على شريط التنقل.
+          // يبحث عن الزر الذي يفتح صفحة login.html.
+          // إذا موجود ولم يكن زر Dashboard، يقوم بحذفه حتى لا يظهر الزر مرتين.
+         }
+
+
+// حديد رابط Dashboard والنص حسب دور المستخدم
+        let dashboardLink = '', dashboardText = '';
+        if (userRole === 'member') { dashboardLink = 'dashboard-user.html'; dashboardText = '📊 My Dashboard'; }
+        else if (userRole === 'coach') { dashboardLink = 'dashboard-coach.html'; dashboardText = '📊 Coach Dashboard'; }
+        else if (userRole === 'admin') { dashboardLink = 'dashboard-admin.html'; dashboardText = '👑 Admin Panel'; }
+        else { dashboardLink = 'dashboard-user.html'; dashboardText = '📊 My Dashboard'; 
+          // هنا نقرر أي صفحة Dashboard يجب عرضها بناءً على دور المستخدم:
+         // member → صفحة المستخدم العادي.
+        // coach → صفحة المدرب.
+       // admin → صفحة المسؤول مع أيقونة تاج 👑.
+       // إذا الدور غير معروف، يضع Dashboard للمستخدم العادي كخيار افتراضي.
+        }
+
+
+      // إنشاء زر Dashboard وإضافته لشريط التنقل
+        if (navbar && !document.querySelector('.dashboard-nav-btn')) {
+          const dashBtn = document.createElement('a');
+          dashBtn.className = 'nav-cta dashboard-nav-btn';
+          dashBtn.href = dashboardLink;
+          dashBtn.innerHTML = dashboardText;
+          dashBtn.style.background = 'rgba(123,44,191,0.3)';
+          dashBtn.style.borderColor = '#7B2CBF';
+          navbar.appendChild(dashBtn);
+        // ينشئ عنصر <a> جديد يمثل الزر.
+       // يضع له الخصائص التالية:
+      // className → لتطبيق تصميم الزر.
+     // href → الرابط المناسب حسب الدور.
+    // innerHTML → النص داخل الزر.
+  // style.background و style.borderColor → اللون الخلفي وحدود الزر.
+ // يضيف الزر لشريط التنقل باستخدام appendChild.
+        }
+
+
+        // نشاء زر Logout وإضافة وظيفة تسجيل الخروج
+        if (navbar && !document.querySelector('.logout-nav-btn')) {
+          const logoutBtn = document.createElement('a');
+          logoutBtn.className = 'nav-cta logout-nav-btn';
+          logoutBtn.href = '#';
+          logoutBtn.innerHTML = '🚪 Logout';
+          logoutBtn.style.background = 'rgba(220,53,69,0.2)';
+          logoutBtn.style.borderColor = '#dc3545';
+          logoutBtn.onclick = function(e) {
+            e.preventDefault();
+            localStorage.removeItem('powerzone_user');
+            localStorage.removeItem('powerzone_logged_in');
+            localStorage.removeItem('powerzone_role');
+            localStorage.removeItem('powerzone_user_name');
+            localStorage.removeItem('powerzone_user_email');
+            window.location.href = 'index.html';
+          };
+          navbar.appendChild(logoutBtn);
+           // ينشئ عنصر <a> للـ Logout.
+          // عند الضغط عليه (onclick):
+         // يمنع الرابط الافتراضي من التفعيل (e.preventDefault()).
+        // يحذف جميع بيانات تسجيل الدخول من localStorage.
+       // يعيد توجيه المستخدم إلى الصفحة الرئيسية (index.html).
+      //  ضيف الزر لشريط التنقل باستخدام appendChild.
+        }
+      }
+    }
+    // شغيل الدالة عند تحميل الصفحة
+    document.addEventListener('DOMContentLoaded', checkAndAddDashboardButton);
+    // يضمن أن هذه الدالة تعمل بعد تحميل كل عناصر الصفحة، حتى تكون عناصر شريط التنقل موجودة بالفعل.
+
+    
+  </script>
+</body>
+</html>

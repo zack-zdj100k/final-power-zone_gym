@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PowerZone Gym – Member Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --purple: #7B2CBF; --bg: #0F0F0F; --panel: #1A1A1A; --text: #FFFFFF; --muted: #CCCCCC; --shadow: 0 20px 40px rgba(0,0,0,0.6); --radius: 1.25rem; --transition: all 0.25s ease; }
+    body { font-family: 'Poppins', sans-serif; background: radial-gradient(1200px 600px at 20% 0%, rgba(123,44,191,0.18), transparent 65%), radial-gradient(900px 500px at 85% 100%, rgba(123,44,191,0.12), transparent 60%), var(--bg); color: var(--text); line-height: 1.5; }
+    .dashboard-wrapper { max-width: 1380px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+    .mini-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; }
+    .brand-badge { width: 42px; height: 42px; background: linear-gradient(135deg, var(--purple), rgba(123,44,191,0.4)); border-radius: 14px; display: grid; place-items: center; font-size: 1.3rem; box-shadow: 0 0 0 1px rgba(123,44,191,0.4), 0 10px 35px rgba(123,44,191,0.28); }
+    .nav-links-dash { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+    .nav-links-dash a { color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500; font-size: 0.85rem; transition: 0.2s; }
+    .nav-links-dash a:hover { color: var(--purple); }
+    .logout-btn { background: rgba(220,53,69,0.2); border: 1px solid #dc3545; padding: 0.5rem 1.2rem; border-radius: 40px; font-weight: 600; cursor: pointer; color: white; transition: 0.2s; }
+    .logout-btn:hover { background: rgba(220,53,69,0.4); transform: translateY(-1px); }
+    .dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem; }
+    @media (max-width: 900px) { .dashboard-grid { grid-template-columns: 1fr; } }
+    .card-dash { background: rgba(26,26,26,0.7); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.07); border-radius: var(--radius); padding: 1.6rem; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6); transition: var(--transition); }
+    .card-dash:hover { border-color: rgba(123,44,191,0.5); box-shadow: 0 0 0 1px rgba(123,44,191,0.4), 0 10px 35px rgba(123,44,191,0.28); }
+    .section-title { font-size: 1.6rem; font-weight: 700; margin-bottom: 1.2rem; border-left: 4px solid var(--purple); padding-left: 1rem; }
+    .sub-plans { display: flex; gap: 1rem; margin: 1.2rem 0 1.5rem 0; flex-wrap: wrap; }
+    .plan-btn { flex: 1; background: rgba(15,15,15,0.7); border: 1px solid rgba(255,255,255,0.1); border-radius: 1.5rem; padding: 0.9rem; text-align: center; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+    .plan-btn.active { background: linear-gradient(135deg, rgba(123,44,191,0.9), rgba(123,44,191,0.4)); border-color: var(--purple); box-shadow: 0 0 12px rgba(123,44,191,0.5); }
+    .plan-price { font-size: 1.3rem; font-weight: 800; color: white; }
+    .plan-desc { font-size: 0.75rem; color: #aaa; }
+    .sub-info { background: rgba(0,0,0,0.3); border-radius: 1rem; padding: 1rem; margin: 1rem 0; }
+    .deadline-badge { display: inline-block; background: rgba(123,44,191,0.25); border-radius: 2rem; padding: 0.3rem 1rem; font-size: 0.8rem; font-weight: 600; margin-top: 0.5rem; }
+    .calendar-container { background: rgba(10,10,10,0.6); border-radius: 1.2rem; padding: 0.8rem; }
+    .calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .month-year { font-weight: 700; background: rgba(123,44,191,0.2); padding: 0.2rem 1rem; border-radius: 30px; }
+    .weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-weight: 600; font-size: 0.8rem; margin: 0.8rem 0; color: #aaa; }
+    .calendar-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .cal-day { background: rgba(30,30,40,0.6); border-radius: 12px; padding: 0.7rem 0.2rem; text-align: center; font-size: 0.8rem; font-weight: 500; }
+    .cal-day.deadline { background: linear-gradient(145deg, #7B2CBF, #4a1a7a); box-shadow: 0 0 6px #7B2CBF; color: white; font-weight: bold; }
+    .cal-day.inactive { opacity: 0.4; }
+    .deadline-note { margin-top: 1rem; font-size: 0.8rem; text-align: center; background: rgba(123,44,191,0.15); border-radius: 1rem; padding: 0.6rem; }
+    .badge-status { display: inline-block; background: rgba(123,44,191,0.25); border-radius: 50px; padding: 0.2rem 0.9rem; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; }
+    .renew-btn { background: var(--purple); border: none; padding: 0.6rem 1.2rem; border-radius: 2rem; font-weight: 700; color: white; cursor: pointer; margin-top: 0.7rem; transition: 0.2s; }
+    .renew-btn:hover { background: #9b4dff; transform: translateY(-2px); }
+    hr { border-color: rgba(255,255,255,0.1); margin: 1rem 0; }
+    .footer-dash { margin-top: 2rem; text-align: center; font-size: 0.75rem; color: #aaa; }
+    .welcome-banner { background: linear-gradient(135deg, rgba(123,44,191,0.2), rgba(123,44,191,0.05)); border-radius: 1rem; padding: 1rem; margin-bottom: 1.5rem; text-align: center; border: 1px solid rgba(123,44,191,0.3); }
+    /* Profile Section */
+    .profile-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .profile-avatar { width: 80px; height: 80px; background: linear-gradient(135deg, #7B2CBF, #4a1a7a); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; color: white; }
+    .profile-info { flex: 1; }
+    .profile-info h3 { font-size: 1.3rem; margin-bottom: 0.2rem; }
+    .profile-info p { color: #aaa; font-size: 0.8rem; }
+    .edit-profile { background: rgba(123,44,191,0.2); border: 1px solid rgba(123,44,191,0.4); padding: 0.4rem 1rem; border-radius: 2rem; cursor: pointer; transition: 0.2s; font-size: 0.8rem; }
+    .edit-profile:hover { background: rgba(123,44,191,0.4); }
+    .profile-details { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+    .detail-item { background: rgba(15,15,15,0.5); border-radius: 0.8rem; padding: 0.6rem; }
+    .detail-label { font-size: 0.7rem; color: #aaa; text-transform: uppercase; letter-spacing: 1px; }
+    .detail-value { font-size: 1rem; font-weight: 600; margin-top: 0.2rem; }
+    /* Edit Profile Modal */
+    .profile-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); backdrop-filter: blur(12px); z-index: 1000; justify-content: center; align-items: center; }
+    .profile-modal.active { display: flex; }
+    .profile-modal-content { background: linear-gradient(135deg, #1a1a2e, #16213e); border-radius: 2rem; padding: 2rem; width: 90%; max-width: 500px; border: 1px solid rgba(123,44,191,0.5); }
+    .profile-modal-content h3 { margin-bottom: 1rem; text-align: center; }
+    .profile-modal-content input, .profile-modal-content select { width: 100%; padding: 0.8rem; margin: 0.5rem 0; background: rgba(15,15,15,0.7); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.8rem; color: white; }
+    .save-profile { background: #7B2CBF; width: 100%; padding: 0.8rem; border: none; border-radius: 2rem; color: white; font-weight: bold; cursor: pointer; margin-top: 1rem; }
+    .close-modal { background: transparent; border: 1px solid rgba(255,255,255,0.2); width: 100%; padding: 0.6rem; border-radius: 2rem; color: #aaa; cursor: pointer; margin-top: 0.5rem; }
+    /* Payment Modal */
+    .payment-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); backdrop-filter: blur(12px); z-index: 1000; justify-content: center; align-items: center; }
+    .payment-modal.active { display: flex; }
+    .payment-card { background: linear-gradient(135deg, #1a1a2e, #16213e); border-radius: 2rem; padding: 2rem; width: 90%; max-width: 450px; border: 1px solid rgba(123,44,191,0.5); animation: slideUp 0.3s ease; }
+    @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .payment-card h3 { font-size: 1.5rem; margin-bottom: 0.5rem; text-align: center; }
+    .payment-amount { text-align: center; font-size: 2rem; font-weight: 800; color: #7B2CBF; margin: 1rem 0; }
+    .card-input { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 1rem; padding: 0.8rem 1rem; width: 100%; color: white; margin: 0.5rem 0; font-size: 1rem; }
+    .card-input:focus { outline: none; border-color: #7B2CBF; }
+    .card-row { display: flex; gap: 1rem; }
+    .card-row .card-input { flex: 1; }
+    .pay-btn { background: linear-gradient(135deg, #7B2CBF, #4a1a7a); width: 100%; padding: 1rem; border: none; border-radius: 2rem; color: white; font-weight: 700; font-size: 1rem; cursor: pointer; margin-top: 1rem; }
+    .cancel-pay { width: 100%; padding: 0.8rem; background: transparent; border: 1px solid rgba(255,255,255,0.2); border-radius: 2rem; color: #aaa; cursor: pointer; margin-top: 0.5rem; }
+    .payment-status { text-align: center; margin-top: 1rem; font-size: 0.8rem; display: none; }
+  </style>
+</head>
+<body>
+<div class="dashboard-wrapper">
+  <div class="mini-nav">
+    <div class="brand"><div class="brand-badge">PZ</div><div>PowerZone Gym<br><span>Member Dashboard</span></div></div>
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <div class="nav-links-dash"><a href="index.html">🏠 Home</a><a href="equipment.html">💪 Equipment</a><a href="coaches.html">👨‍🏫 Coaches</a><a href="nutrition.html">🥗 Nutrition</a><a href="emergency.html">🚨 Emergency</a><a href="about.html">📖 About</a></div>
+      <button id="logoutBtn" class="logout-btn">🚪 Logout</button>
+    </div>
+  </div>
+  <div class="welcome-banner" id="welcomeBanner"><h2>Welcome, <span id="welcomeName">Member</span>! 💪</h2><p>Track your membership, manage your subscription, and stay on top of your fitness goals.</p></div>
+  
+  <!-- PROFILE SECTION -->
+  <div class="card-dash" style="margin-bottom: 1.8rem;">
+    <div class="profile-header">
+      <div class="profile-avatar" id="profileAvatar">👤</div>
+      <div class="profile-info">
+        <h3 id="profileName">Member Name</h3>
+        <p id="profileEmail">member@powerzone.com</p>
+      </div>
+      <button id="editProfileBtn" class="edit-profile">✏️ Edit Profile</button>
+    </div>
+    <div class="profile-details">
+      <div class="detail-item"><div class="detail-label">📅 Member Since</div><div class="detail-value" id="profileSince">—</div></div>
+      <div class="detail-item"><div class="detail-label">🎯 Fitness Goal</div><div class="detail-value" id="profileGoal">—</div></div>
+      <div class="detail-item"><div class="detail-label">📞 Phone</div><div class="detail-value" id="profilePhone">—</div></div>
+      <div class="detail-item"><div class="detail-label">🎂 Age</div><div class="detail-value" id="profileAge">—</div></div>
+    </div>
+  </div>
+  
+  <div class="dashboard-grid">
+    <div class="card-dash">
+      <h2 class="section-title">📋 My Subscription</h2>
+      <div class="sub-plans"><div data-plan="simple" id="planSimpleBtn" class="plan-btn"><div class="plan-price">SIMPLE</div><div class="plan-desc">$39 / month</div></div><div data-plan="vip" id="planVipBtn" class="plan-btn"><div class="plan-price">VIP</div><div class="plan-desc">$79 / month • coaching + sauna</div></div></div>
+      <div class="sub-info"><div><span class="badge-status" id="currentPlanBadge">Active: SIMPLE</span></div><div style="margin-top: 0.8rem;"><strong>📅 Subscription started:</strong> <span id="startDate">—</span></div><div><strong>⏳ Next billing / deadline:</strong> <span id="deadlineDate">—</span></div><div id="daysLeftMsg" class="deadline-badge"></div><button id="renewBtn" class="renew-btn">⟳ Renew membership (extend +1 month)</button></div>
+      <hr><div><p style="font-size: 0.85rem;">✅ <strong>SIMPLE</strong>: unlimited gym access, basic classes<br>⭐ <strong>VIP</strong>: 1-on-1 coaching, premium nutrition plan, spa zone</p></div>
+    </div>
+    <div class="card-dash">
+      <h2 class="section-title">📆 Subscription Calendar</h2>
+      <div class="calendar-container"><div class="calendar-header"><button id="prevMonthBtn" style="background:none; border:1px solid rgba(255,255,255,0.2); padding:0.3rem 0.8rem; border-radius:30px; cursor:pointer;">◀</button><span class="month-year" id="monthYearLabel">May 2026</span><button id="nextMonthBtn" style="background:none; border:1px solid rgba(255,255,255,0.2); padding:0.3rem 0.8rem; border-radius:30px; cursor:pointer;">▶</button></div><div class="weekdays"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><div id="calendarDaysGrid" class="calendar-days"></div><div class="deadline-note">🔮 <strong>Purple date</strong> = renewal deadline</div></div>
+    </div>
+  </div>
+  <div class="footer-dash">PowerZone Gym • train with intent • Manage your subscription</div>
+</div>
+
+<!-- Edit Profile Modal -->
+<div id="profileModal" class="profile-modal">
+  <div class="profile-modal-content">
+    <h3>✏️ Edit Profile</h3>
+    <input type="text" id="editFullName" placeholder="Full Name">
+    <input type="email" id="editEmail" placeholder="Email">
+    <input type="tel" id="editPhone" placeholder="Phone">
+    <input type="number" id="editAge" placeholder="Age">
+    <select id="editGoal">
+      <option value="Build Muscle">Build Muscle</option>
+      <option value="Lose Fat">Lose Fat</option>
+      <option value="Strength & Performance">Strength & Performance</option>
+      <option value="General Fitness">General Fitness</option>
+    </select>
+    <button id="saveProfileBtn" class="save-profile">💾 Save Changes</button>
+    <button id="closeProfileModal" class="close-modal">Cancel</button>
+  </div>
+</div>
+
+<!-- Payment Modal -->
+<div id="paymentModal" class="payment-modal"><div class="payment-card"><h3>💳 Complete Payment</h3><p style="text-align: center; color: #aaa;">Secure payment for your membership</p><div class="payment-amount" id="paymentAmount">$39</div><input type="text" class="card-input" id="cardNumber" placeholder="Card Number" maxlength="19" value="4242 4242 4242 4242"><div class="card-row"><input type="text" class="card-input" id="expiry" placeholder="MM/YY" maxlength="5" value="12/28"><input type="text" class="card-input" id="cvv" placeholder="CVV" maxlength="4" value="123"></div><input type="text" class="card-input" id="cardName" placeholder="Name on Card" value="John Member"><button id="confirmPayBtn" class="pay-btn">💵 Pay Now</button><button id="cancelPayBtn" class="cancel-pay">Cancel</button><div id="paymentStatus" class="payment-status"></div></div></div>
+
+<script>
+  let memberData = null, currentPlan = "simple", subscriptionStart = new Date(), subscriptionEnd = new Date(), pendingCallback = null;
+  const POWERZONE_ACCOUNTS_KEY = 'powerzone_accounts';
+
+  function syncMemberToAccountsRegistry() {
+    if (!memberData || memberData.role !== 'member' || !memberData.email) return;
+    var list = [];
+    try {
+      var raw = localStorage.getItem(POWERZONE_ACCOUNTS_KEY);
+      if (raw) {
+        var p = JSON.parse(raw);
+        if (Array.isArray(p)) list = p;
+      }
+    } catch (e) {}
+    var em = (memberData.email || '').trim().toLowerCase();
+    var idx = list.findIndex(function (u) {
+      return (u.email || '').trim().toLowerCase() === em && u.role === 'member';
+    });
+    if (idx >= 0) list[idx] = Object.assign({}, list[idx], memberData);
+    else list.push(memberData);
+    localStorage.setItem(POWERZONE_ACCOUNTS_KEY, JSON.stringify(list));
+  }
+
+  function persistMemberData() {
+    if (!memberData) return;
+    localStorage.setItem('powerzone_user', JSON.stringify(memberData));
+    syncMemberToAccountsRegistry();
+  }
+  
+  function loadMemberData() { 
+    if (localStorage.getItem('powerzone_logged_in') !== 'true' || localStorage.getItem('powerzone_role') !== 'member') {
+      window.location.href = 'login.html';
+      return;
+    }
+    const stored = localStorage.getItem('powerzone_user'); 
+    if (!stored) { window.location.href = 'login.html'; return; } 
+    memberData = JSON.parse(stored); 
+    if (memberData.role !== 'member') { window.location.href = 'login.html'; return; } 
+    document.getElementById('welcomeName').innerText = memberData.fullName;
+    document.getElementById('profileName').innerText = memberData.fullName;
+    document.getElementById('profileEmail').innerText = memberData.email;
+    document.getElementById('profileSince').innerText = memberData.joinDate || 'May 2026';
+    document.getElementById('profileGoal').innerText = memberData.goal || 'Fitness';
+    document.getElementById('profilePhone').innerText = memberData.phone || 'Not provided';
+    document.getElementById('profileAge').innerText = memberData.age || '—';
+    document.getElementById('profileAvatar').innerHTML = memberData.fullName?.charAt(0) || '👤';
+    
+    currentPlan = memberData.planType || memberData.plan || 'simple';
+    if (memberData.joinTimestamp) { subscriptionStart = new Date(memberData.joinTimestamp); } 
+    else { subscriptionStart = new Date(); subscriptionStart.setDate(subscriptionStart.getDate() - 12); }
+    updateDeadline();
+  }
+  
+  function formatDate(date) { return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }); }
+  function updateDeadline() { let end = new Date(subscriptionStart); end.setDate(end.getDate() + 30); subscriptionEnd = end; }
+  
+  function showPaymentModal(amount, onSuccess) { document.getElementById('paymentAmount').innerHTML = `${amount}<small> / month</small>`; pendingCallback = onSuccess; document.getElementById('paymentModal').classList.add('active'); }
+  function processPayment() { 
+    const cardNum = document.getElementById('cardNumber').value.trim(), expiry = document.getElementById('expiry').value.trim(), cvv = document.getElementById('cvv').value.trim(), cardName = document.getElementById('cardName').value.trim(); 
+    if (!cardNum || !expiry || !cvv || !cardName) { const status = document.getElementById('paymentStatus'); status.style.display = 'block'; status.style.color = '#f87171'; status.innerHTML = '❌ Please fill all payment fields.'; setTimeout(() => status.style.display = 'none', 2000); return; } 
+    const status = document.getElementById('paymentStatus'); status.style.display = 'block'; status.style.color = '#4ade80'; status.innerHTML = '🔄 Processing payment...'; 
+    setTimeout(() => { status.innerHTML = '✅ Payment successful! Updating subscription...'; setTimeout(() => { document.getElementById('paymentModal').classList.remove('active'); status.style.display = 'none'; if (pendingCallback) { pendingCallback(); pendingCallback = null; } }, 800); }, 1000); 
+  }
+  
+  function renewSubscription() { const amount = currentPlan === 'vip' ? '$79' : '$39'; showPaymentModal(amount, () => { let today = new Date(); today.setHours(0,0,0,0); let currentEnd = new Date(subscriptionEnd); currentEnd.setHours(0,0,0,0); if (currentEnd < today) { subscriptionStart = new Date(today); } else { subscriptionStart = new Date(currentEnd); } updateDeadline(); if (memberData) { memberData.joinTimestamp = subscriptionStart.toISOString(); memberData.joinDate = formatDate(subscriptionStart); persistMemberData(); } renderUI(); renderCalendar(); }); }
+  function changePlan(planType) { if (planType === currentPlan) return; const amount = planType === 'vip' ? '$79' : '$39'; showPaymentModal(amount, () => { currentPlan = planType; if (memberData) { memberData.plan = planType; memberData.planType = planType; persistMemberData(); } renderUI(); renderCalendar(); }); }
+  
+  function renderUI() { 
+    document.getElementById('startDate').innerText = formatDate(subscriptionStart); 
+    document.getElementById('deadlineDate').innerText = formatDate(subscriptionEnd); 
+    const today = new Date(); today.setHours(0,0,0,0); const daysLeft = Math.ceil((subscriptionEnd - today) / (1000 * 60 * 60 * 24)); const daysSpan = document.getElementById('daysLeftMsg'); 
+    if (daysLeft < 0) { daysSpan.innerText = '⚠️ EXPIRED — renew immediately!'; daysSpan.style.background = 'rgba(220,53,69,0.35)'; } 
+    else if (daysLeft <= 7) { daysSpan.innerText = `⏰ ${daysLeft} day(s) left — renew soon!`; daysSpan.style.background = 'rgba(255,165,0,0.3)'; } 
+    else { daysSpan.innerText = `📆 ${daysLeft} days remaining`; daysSpan.style.background = 'rgba(123,44,191,0.25)'; } 
+    document.getElementById('currentPlanBadge').innerText = `Active: ${currentPlan.toUpperCase()}`; 
+    const simpleBtn = document.getElementById('planSimpleBtn'), vipBtn = document.getElementById('planVipBtn'); 
+    if (currentPlan === 'simple') { simpleBtn.classList.add('active'); vipBtn.classList.remove('active'); } 
+    else { vipBtn.classList.add('active'); simpleBtn.classList.remove('active'); } 
+  }
+  
+  let currentCalendarDate = new Date();
+  function renderCalendar() { const year = currentCalendarDate.getFullYear(), month = currentCalendarDate.getMonth(), firstDay = new Date(year, month, 1); let startOffset = firstDay.getDay(); startOffset = startOffset === 0 ? 6 : startOffset - 1; const daysInMonth = new Date(year, month + 1, 0).getDate(), grid = document.getElementById('calendarDaysGrid'); grid.innerHTML = ''; const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']; document.getElementById('monthYearLabel').innerText = `${monthNames[month]} ${year}`; const deadlineDate = new Date(subscriptionEnd); deadlineDate.setHours(0,0,0,0); for (let i = 0; i < startOffset; i++) { const empty = document.createElement('div'); empty.className = 'cal-day inactive'; empty.innerText = ''; grid.appendChild(empty); } for (let d = 1; d <= daysInMonth; d++) { const cellDate = new Date(year, month, d); cellDate.setHours(0,0,0,0); const dayDiv = document.createElement('div'); dayDiv.className = 'cal-day'; dayDiv.innerText = d; if (deadlineDate.getTime() === cellDate.getTime()) { dayDiv.classList.add('deadline'); } grid.appendChild(dayDiv); } }
+  function changeMonth(delta) { currentCalendarDate.setMonth(currentCalendarDate.getMonth() + delta); renderCalendar(); }
+  
+  function updateProfile() {
+    if (!memberData) return;
+    memberData.fullName = document.getElementById('editFullName').value.trim();
+    memberData.email = document.getElementById('editEmail').value.trim().toLowerCase();
+    memberData.phone = document.getElementById('editPhone').value;
+    memberData.age = document.getElementById('editAge').value;
+    memberData.goal = document.getElementById('editGoal').value;
+    persistMemberData();
+    document.getElementById('welcomeName').innerText = memberData.fullName;
+    document.getElementById('profileName').innerText = memberData.fullName;
+    document.getElementById('profileEmail').innerText = memberData.email;
+    document.getElementById('profilePhone').innerText = memberData.phone || 'Not provided';
+    document.getElementById('profileAge').innerText = memberData.age || '—';
+    document.getElementById('profileGoal').innerText = memberData.goal;
+    document.getElementById('profileAvatar').innerHTML = memberData.fullName?.charAt(0) || '👤';
+    document.getElementById('profileModal').classList.remove('active');
+  }
+  
+  function logout() { localStorage.removeItem('powerzone_logged_in'); localStorage.removeItem('powerzone_role'); localStorage.removeItem('powerzone_user_name'); localStorage.removeItem('powerzone_user_email'); window.location.href = 'login.html'; }
+  
+  document.getElementById('planSimpleBtn')?.addEventListener('click', () => changePlan('simple'));
+  document.getElementById('planVipBtn')?.addEventListener('click', () => changePlan('vip'));
+  document.getElementById('renewBtn')?.addEventListener('click', renewSubscription);
+  document.getElementById('prevMonthBtn')?.addEventListener('click', () => changeMonth(-1));
+  document.getElementById('nextMonthBtn')?.addEventListener('click', () => changeMonth(1));
+  document.getElementById('logoutBtn')?.addEventListener('click', logout);
+  document.getElementById('confirmPayBtn')?.addEventListener('click', processPayment);
+  document.getElementById('cancelPayBtn')?.addEventListener('click', () => { document.getElementById('paymentModal').classList.remove('active'); document.getElementById('paymentStatus').style.display = 'none'; });
+  
+  document.getElementById('editProfileBtn')?.addEventListener('click', () => {
+    if (memberData) {
+      document.getElementById('editFullName').value = memberData.fullName || '';
+      document.getElementById('editEmail').value = memberData.email || '';
+      document.getElementById('editPhone').value = memberData.phone || '';
+      document.getElementById('editAge').value = memberData.age || '';
+      document.getElementById('editGoal').value = memberData.goal || 'Build Muscle';
+      document.getElementById('profileModal').classList.add('active');
+    }
+  });
+  document.getElementById('saveProfileBtn')?.addEventListener('click', updateProfile);
+  document.getElementById('closeProfileModal')?.addEventListener('click', () => document.getElementById('profileModal').classList.remove('active'));
+  
+  loadMemberData(); renderUI(); renderCalendar();
+</script>
+</body>
+</html>

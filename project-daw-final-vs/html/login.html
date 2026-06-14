@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PowerZone Gym – Login / Signup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .auth-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+    }
+    .auth-container {
+      max-width: 1100px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      background: rgba(26,26,26,0.85);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      border: 1px solid rgba(123,44,191,0.4);
+      padding: 2rem;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+    }
+    @media (max-width: 860px) {
+      .auth-container { grid-template-columns: 1fr; }
+    }
+    .auth-left {
+      border-right: 1px solid rgba(255,255,255,0.1);
+      padding-right: 2rem;
+    }
+    @media (max-width: 860px) {
+      .auth-left { border-right: none; padding-right: 0; }
+    }
+    .auth-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      background: rgba(15,15,15,0.5);
+      border-radius: 3rem;
+      padding: 0.3rem;
+    }
+    .auth-tab {
+      flex: 1;
+      text-align: center;
+      padding: 0.8rem;
+      border-radius: 2rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+      color: #aaa;
+    }
+    .auth-tab.active {
+      background: linear-gradient(135deg, #7B2CBF, #4a1a7a);
+      color: white;
+      box-shadow: 0 0 15px rgba(123,44,191,0.4);
+    }
+    .auth-form {
+      display: none;
+    }
+    .auth-form.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .role-selector {
+      display: flex;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .role-btn {
+      flex: 1;
+      padding: 0.7rem;
+      text-align: center;
+      background: rgba(15,15,15,0.7);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      font-weight: 600;
+    }
+    .role-btn.active {
+      background: rgba(123,44,191,0.3);
+      border-color: #7B2CBF;
+      color: #c084fc;
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.3rem;
+      font-size: 0.8rem;
+      color: #ccc;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 0.8rem;
+      background: rgba(15,15,15,0.7);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 0.8rem;
+      color: white;
+      font-size: 0.9rem;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: #7B2CBF;
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 0.9rem;
+      background: linear-gradient(135deg, #7B2CBF, #4a1a7a);
+      border: none;
+      border-radius: 2rem;
+      color: white;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: 0.2s;
+    }
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(123,44,191,0.4);
+    }
+    .error-msg {
+      background: rgba(220,53,69,0.2);
+      border: 1px solid #dc3545;
+      border-radius: 0.8rem;
+      padding: 0.7rem;
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      text-align: center;
+      display: none;
+    }
+    .success-msg {
+      background: rgba(76,175,80,0.2);
+      border: 1px solid #4caf50;
+      border-radius: 0.8rem;
+      padding: 0.7rem;
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      text-align: center;
+      display: none;
+    }
+    .back-home {
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+    .back-home a {
+      color: #aaa;
+      font-size: 0.8rem;
+    }
+    .back-home a:hover {
+      color: #7B2CBF;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .subtitle {
+      text-align: center;
+      color: #aaa;
+      font-size: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+    /* Membership Card Styles */
+    .membership-card {
+      border-radius: 22px;
+      padding: 22px;
+      background: linear-gradient(135deg, rgba(123,44,191,1), rgba(123,44,191,0.4));
+      box-shadow: 0 24px 70px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.16);
+      position: relative;
+      overflow: hidden;
+    }
+    .membership-card::after {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.2), transparent 45%);
+      transform: rotate(18deg);
+    }
+    .card-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      gap: 14px;
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-chip {
+      width: 48px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 14px;
+      align-items: end;
+    }
+    .card-lines {
+      display: grid;
+      gap: 10px;
+    }
+    .card-lines small {
+      display: block;
+      opacity: 0.92;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+    .card-lines b {
+      display: block;
+      font-size: 16px;
+      letter-spacing: 0.2px;
+    }
+    .qr {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      background: rgba(15,15,15,0.35);
+      border: 1px dashed rgba(255,255,255,0.35);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+    }
+    .preview-update {
+      font-size: 0.7rem;
+      margin-top: 0.5rem;
+      text-align: center;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+<div class="auth-wrapper">
+  <div class="auth-container">
+    <!-- LEFT SIDE: Login/Signup Forms -->
+    <div class="auth-left">
+      <div class="auth-tabs">
+        <div class="auth-tab active" data-tab="login">🔐 LOGIN</div>
+        <div class="auth-tab" data-tab="signup">📝 SIGNUP</div>
+      </div>
+      
+      <!-- LOGIN FORM -->
+      <div id="loginForm" class="auth-form active">
+        <h2>Welcome Back</h2>
+        <div class="subtitle">Login to access your dashboard</div>
+        <div class="role-selector">
+          <div class="role-btn active" data-login-role="member">👤 Member</div>
+          <div class="role-btn" data-login-role="coach">👨‍🏫 Coach</div>
+          <div class="role-btn" data-login-role="admin">👑 Admin</div>
+        </div>
+        <div class="form-group"><label>Email / Username</label><input type="text" id="loginEmail" placeholder="Enter your email or username"></div>
+        <div class="form-group"><label>Password</label><input type="password" id="loginPassword" placeholder="Enter your password"></div>
+        <button id="doLoginBtn" class="submit-btn">Login →</button>
+        <div id="loginError" class="error-msg"></div>
+      </div>
+      
+      <!-- SIGNUP FORM -->
+      <div id="signupForm" class="auth-form">
+        <h2>Create Account</h2>
+        <div class="subtitle">Choose your role and join PowerZone</div>
+        <div class="role-selector">
+          <div class="role-btn active" data-signup-role="member">👤 Member</div>
+          <div class="role-btn" data-signup-role="coach">👨‍🏫 Coach</div>
+        </div>
+        <div id="memberSignupFields">
+          <div class="form-group"><label>Full Name *</label><input type="text" id="signupFullName" placeholder="e.g., John Doe"></div>
+          <div class="form-group"><label>Email *</label><input type="email" id="signupEmail" placeholder="your@email.com"></div>
+          <div class="form-group"><label>Password *</label><input type="password" id="signupPassword" placeholder="Create a password"></div>
+          <div class="form-group"><label>Phone *</label><input type="tel" id="signupPhone" placeholder="+213 555 123456"></div>
+          <div class="form-group"><label>Age *</label><input type="number" id="signupAge" placeholder="18" min="14" max="100"></div>
+          <div class="form-group"><label>Gender</label><select id="signupGender"><option value="">Select</option><option>Male</option><option>Female</option><option>Prefer not to say</option></select></div>
+          <div class="form-group"><label>Fitness Goal *</label><select id="signupGoal"><option value="">Select</option><option>Build Muscle</option><option>Lose Fat</option><option>Strength & Performance</option><option>General Fitness</option></select></div>
+          <div class="form-group"><label>Experience Level</label><select id="signupExperience"><option value="">Select</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>Professional</option></select></div>
+          <div class="form-group"><label>Membership Plan *</label><select id="signupPlan"><option value="">Select</option><option value="simple">SIMPLE - $39/month</option><option value="vip">VIP - $79/month</option></select></div>
+        </div>
+        <div id="coachSignupFields" style="display: none;">
+          <div class="form-group"><label>Full Name *</label><input type="text" id="coachFullName" placeholder="e.g., Adrian Cole"></div>
+          <div class="form-group"><label>Email *</label><input type="email" id="coachEmail" placeholder="coach@powerzone.com"></div>
+          <div class="form-group"><label>Password *</label><input type="password" id="coachPassword" placeholder="Create a password"></div>
+          <div class="form-group"><label>Specialization *</label><input type="text" id="coachSpecialization" placeholder="e.g., Strength & Power"></div>
+          <div class="form-group"><label>Years of Experience *</label><input type="text" id="coachExperience" placeholder="e.g., 10 years"></div>
+          <div class="form-group"><label>Bio / Description</label><textarea id="coachBio" rows="3" placeholder="Tell us about your coaching philosophy..."></textarea></div>
+        </div>
+        <button id="doSignupBtn" class="submit-btn">Signup →</button>
+        <div id="signupError" class="error-msg"></div>
+        <div id="signupSuccess" class="success-msg"></div>
+      </div>
+      <div class="back-home"><a href="index.html">← Back to Home</a></div>
+    </div>
+    
+    <!-- RIGHT SIDE: Membership Card Preview -->
+    <div class="auth-right">
+      <div class="membership-card">
+        <div class="card-content">
+          <div class="card-top">
+            <div>
+              <b style="letter-spacing:.8px; text-transform:uppercase;">PowerZone Member</b><br>
+              <small style="opacity:.92;">Premium Fitness Club</small>
+            </div>
+            <div class="card-chip"></div>
+          </div>
+          <div class="card-grid">
+            <div class="card-lines">
+              <div>
+                <small>Member Name</small>
+                <b id="previewName">Your Name</b>
+              </div>
+              <div>
+                <small>Member ID</small>
+                <b id="previewId">PZ-XXXX-XXXX</b>
+              </div>
+              <div>
+                <small>Join Date</small>
+                <b id="previewDate">Today's Date</b>
+              </div>
+              <div>
+                <small>Fitness Goal</small>
+                <b id="previewGoal">Select above</b>
+              </div>
+              <div>
+                <small>Membership</small>
+                <b id="previewPlan">—</b>
+              </div>
+            </div>
+            <div class="qr" aria-label="QR code placeholder">
+              QR
+            </div>
+          </div>
+          <small style="opacity:.9;">Access: 24/7 • Coaching Support • Premium Floor</small>
+        </div>
+      </div>
+      <div class="preview-update">✨ Your membership card preview updates as you type</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // TAB SWITCHING
+  const tabs = document.querySelectorAll('.auth-tab');
+  const loginFormDiv = document.getElementById('loginForm');
+  const signupFormDiv = document.getElementById('signupForm');
+
+
+//  login 
+
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      if (tab.dataset.tab === 'login') {
+        loginFormDiv.classList.add('active');
+        signupFormDiv.classList.remove('active');
+      } else {
+        loginFormDiv.classList.remove('active');
+        signupFormDiv.classList.add('active');
+      }
+    });
+  });
+
+  // SIGNUP ROLE SWITCHING & PREVIEW UPDATE
+  const signupRoleBtns = document.querySelectorAll('[data-signup-role]');
+  //  yan7athe el ey 3onssore fihe data sing up
+  const memberSignupFields = document.getElementById('memberSignupFields');
+  const coachSignupFields = document.getElementById('coachSignupFields');
+  let selectedSignupRole = 'member';
+  
+  // Preview elements
+  const previewName = document.getElementById('previewName');
+  const previewId = document.getElementById('previewId');
+  const previewDate = document.getElementById('previewDate');
+  const previewGoal = document.getElementById('previewGoal');
+  const previewPlan = document.getElementById('previewPlan');
+  
+  // Signup form fields for preview
+  const signupFullName = document.getElementById('signupFullName');
+  const signupGoal = document.getElementById('signupGoal');
+  const signupPlan = document.getElementById('signupPlan');
+  const coachFullName = document.getElementById('coachFullName');
+  
+  function generateMemberId() {
+    const r1 = Math.floor(Math.random() * 9000) + 1000;
+    const r2 = Math.floor(Math.random() * 900) + 100;
+    return `PZ-${r1}-${r2}`;
+  }
+  
+  function getCurrentDate() {
+    return new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  }
+
+  const POWERZONE_ACCOUNTS_KEY = 'powerzone_accounts';
+
+  function loadAccounts() {
+    var raw = localStorage.getItem(POWERZONE_ACCOUNTS_KEY);
+    if (raw) {
+      try {
+        var parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+    try {
+      var u = localStorage.getItem('powerzone_user');
+      if (u) {
+        var d = JSON.parse(u);
+        if (d && (d.role === 'member' || d.role === 'coach') && d.email) {
+          saveAccounts([d]);
+          return [d];
+        }
+      }
+    } catch (e) {}
+    return [];
+  }
+
+  function saveAccounts(accounts) {
+    localStorage.setItem(POWERZONE_ACCOUNTS_KEY, JSON.stringify(accounts));
+  }
+
+  function upsertAccount(record) {
+    const emailNorm = (record.email || '').trim().toLowerCase();
+    const rec = Object.assign({}, record, { email: emailNorm });
+    const accounts = loadAccounts();
+    const idx = accounts.findIndex(function (a) {
+      return (a.email || '').trim().toLowerCase() === emailNorm && a.role === rec.role;
+    });
+    if (idx >= 0) accounts[idx] = Object.assign({}, accounts[idx], rec);
+    else accounts.push(rec);
+    saveAccounts(accounts);
+  }
+
+  function findAccountForLogin(emailNorm, password, role) {
+    return loadAccounts().find(function (a) {
+      return (a.email || '').trim().toLowerCase() === emailNorm && a.password === password && a.role === role;
+    });
+  }
+  
+  function updatePreview() {
+    // كل ما المستخدم يكتب → الكارت يتبدل مباشرة
+    if (selectedSignupRole === 'member') {
+      const name = signupFullName?.value.trim() || 'Your Name';
+      previewName.innerText = name;
+      const goal = signupGoal?.value || 'Select above';
+      previewGoal.innerText = goal;
+      const plan = signupPlan?.options[signupPlan.selectedIndex]?.text.split(' -')[0] || '—';
+      previewPlan.innerText = plan;
+    } else {
+      const name = coachFullName?.value.trim() || 'Coach Name';
+      previewName.innerText = name;
+      previewGoal.innerText = 'Professional Coach';
+      const plan = 'COACH';
+      previewPlan.innerText = plan;
+    }
+    previewId.innerText = generateMemberId();
+    previewDate.innerText = getCurrentDate();
+  }
+
+
+
+// sing up
+
+  signupRoleBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      signupRoleBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedSignupRole = btn.dataset.signupRole;
+      if (selectedSignupRole === 'member') {
+        memberSignupFields.style.display = 'block';
+        coachSignupFields.style.display = 'none';
+      } else {
+        memberSignupFields.style.display = 'none';
+        coachSignupFields.style.display = 'block';
+      }
+      updatePreview();
+    });
+  });
+  
+
+  // Add event listeners for real-time preview
+
+  // كل ما تكتب → يتنفذ updatePreview
+
+  if (signupFullName) signupFullName.addEventListener('input', updatePreview);
+  if (signupGoal) signupGoal.addEventListener('change', updatePreview);
+  // كي تبدل select
+  if (signupPlan) signupPlan.addEventListener('change', updatePreview);
+  if (coachFullName) coachFullName.addEventListener('input', updatePreview);
+  
+  updatePreview();
+  // باش الكارت ما يكونش فارغ أول ما الصفحة تفتح
+
+
+  // LOGIN ROLE SWITCHING
+  const loginRoleBtns = document.querySelectorAll('[data-login-role]');
+  let selectedLoginRole = 'member';
+  loginRoleBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      loginRoleBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedLoginRole = btn.dataset.loginRole;
+    });
+  });
+  
+  // SIGNUP LOGIC
+
+
+  document.getElementById('doSignupBtn').addEventListener('click', () => {
+    const errorDiv = document.getElementById('signupError');
+    const successDiv = document.getElementById('signupSuccess');
+    errorDiv.style.display = 'none';
+    successDiv.style.display = 'none';
+    
+    if (selectedSignupRole === 'member') {
+      const fullName = document.getElementById('signupFullName').value.trim();
+      const email = document.getElementById('signupEmail').value.trim().toLowerCase();
+      const password = document.getElementById('signupPassword').value.trim();
+      const phone = document.getElementById('signupPhone').value.trim();
+      const age = document.getElementById('signupAge').value.trim();
+      const gender = document.getElementById('signupGender').value;
+      const goal = document.getElementById('signupGoal').value;
+      const experience = document.getElementById('signupExperience').value;
+      const plan = document.getElementById('signupPlan').value;
+      
+      if (!fullName || !email || !password || !phone || !age || !gender || !goal || !experience || !plan) {
+        errorDiv.innerHTML = '❌ Please fill in all required fields.';
+        errorDiv.style.display = 'block';
+        return;
+      }
+      if (parseInt(age) < 14) {
+        errorDiv.innerHTML = '❌ You must be at least 14 years old.';
+        errorDiv.style.display = 'block';
+        return;
+      }
+      
+      const memberData = {
+        role: 'member', fullName, email, password, phone, age, gender, goal, experience, plan, planType: plan,
+        memberId: generateMemberId(), joinDate: getCurrentDate(), joinTimestamp: new Date().toISOString()
+      };
+
+      upsertAccount(memberData);
+      localStorage.setItem('powerzone_user', JSON.stringify(memberData));
+      localStorage.setItem('powerzone_logged_in', 'true');
+      localStorage.setItem('powerzone_role', 'member');
+      localStorage.setItem('powerzone_user_name', fullName);
+      localStorage.setItem('powerzone_user_email', email);
+      
+      successDiv.innerHTML = '✅ Account created successfully! Redirecting to your dashboard...';
+      successDiv.style.display = 'block';
+      setTimeout(() => { window.location.href = 'dashboard-user.html'; }, 1500);
+    } 
+    else if (selectedSignupRole === 'coach') {
+      const fullName = document.getElementById('coachFullName').value.trim();
+      const email = document.getElementById('coachEmail').value.trim().toLowerCase();
+      const password = document.getElementById('coachPassword').value.trim();
+      const specialization = document.getElementById('coachSpecialization').value.trim();
+      const experience = document.getElementById('coachExperience').value.trim();
+      const bio = document.getElementById('coachBio').value.trim();
+      
+      if (!fullName || !email || !password || !specialization || !experience) {
+        errorDiv.innerHTML = '❌ Please fill in all required fields.';
+        errorDiv.style.display = 'block';
+        return;
+      }
+      
+      const coachData = {
+        role: 'coach', fullName, email, password, specialization, experience,
+        bio: bio || 'Professional coach at PowerZone Gym', joinDate: getCurrentDate()
+      };
+      upsertAccount(coachData);
+      localStorage.setItem('powerzone_user', JSON.stringify(coachData));
+      localStorage.setItem('powerzone_logged_in', 'true');
+      localStorage.setItem('powerzone_role', 'coach');
+      localStorage.setItem('powerzone_user_name', fullName);
+      localStorage.setItem('powerzone_user_email', email);
+      
+      successDiv.innerHTML = '✅ Coach account created successfully! Redirecting to coach dashboard...';
+      successDiv.style.display = 'block';
+      setTimeout(() => { window.location.href = 'dashboard-coach.html'; }, 1500);
+    }
+  });
+  
+
+
+  // LOGIN LOGIC
+
+  
+  document.getElementById('doLoginBtn').addEventListener('click', () => {
+    const errorDiv = document.getElementById('loginError');
+    errorDiv.style.display = 'none';
+    const emailRaw = document.getElementById('loginEmail').value.trim();
+    const emailNorm = emailRaw.toLowerCase();
+    const password = document.getElementById('loginPassword').value.trim();
+    
+    if (!emailRaw || !password) {
+      errorDiv.innerHTML = '❌ Please enter email/username and password.';
+      errorDiv.style.display = 'block';
+      return;
+    }
+    
+    // ADMIN LOGIN
+    if (selectedLoginRole === 'admin') {
+      if ((emailNorm === 'admin' || emailNorm === 'powerzone_admin') && password === 'admin123') {
+        localStorage.setItem('powerzone_logged_in', 'true');
+        localStorage.setItem('powerzone_role', 'admin');
+        localStorage.setItem('powerzone_user_name', 'Administrator');
+        window.location.href = 'dashboard-admin.html';
+        return;
+      } else if (emailNorm === 'admin' && password === 'pz2024') {
+        localStorage.setItem('powerzone_logged_in', 'true');
+        localStorage.setItem('powerzone_role', 'admin');
+        localStorage.setItem('powerzone_user_name', 'Administrator');
+        window.location.href = 'dashboard-admin.html';
+        return;
+      } else {
+        errorDiv.innerHTML = '❌ Invalid admin credentials.';
+        errorDiv.style.display = 'block';
+        return;
+      }
+    }
+    
+    const needRole = selectedLoginRole === 'member' ? 'member' : 'coach';
+    let userData = findAccountForLogin(emailNorm, password, needRole);
+    if (!userData) {
+      const other = findAccountForLogin(emailNorm, password, needRole === 'member' ? 'coach' : 'member');
+      if (other) {
+        errorDiv.innerHTML = '❌ This account is registered as a ' + other.role + '. Switch the role tab above and try again.';
+        errorDiv.style.display = 'block';
+        return;
+      }
+      errorDiv.innerHTML = '❌ No account found for this role, or invalid email/password.';
+      errorDiv.style.display = 'block';
+      return;
+    }
+    localStorage.setItem('powerzone_user', JSON.stringify(userData));
+    localStorage.setItem('powerzone_logged_in', 'true');
+    localStorage.setItem('powerzone_role', needRole);
+    localStorage.setItem('powerzone_user_name', userData.fullName);
+    localStorage.setItem('powerzone_user_email', userData.email);
+    if (needRole === 'member') {
+      window.location.href = 'dashboard-user.html';
+    } else {
+      window.location.href = 'dashboard-coach.html';
+    }
+  });
+  
+  // Enter key support
+  document.getElementById('loginPassword')?.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') document.getElementById('doLoginBtn').click();
+  });
+  document.getElementById('signupPassword')?.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') document.getElementById('doSignupBtn').click();
+  });
+</script>
+</body>
+</html>

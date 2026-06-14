@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PowerZone Gym – Coach Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --purple: #7B2CBF; --bg: #0F0F0F; --panel: #1A1A1A; --text: #FFFFFF; --muted: #CCCCCC; --shadow: 0 20px 40px rgba(0,0,0,0.6); --radius: 1.25rem; }
+    body { font-family: 'Poppins', sans-serif; background: radial-gradient(1200px 600px at 20% 0%, rgba(123,44,191,0.18), transparent 65%), var(--bg); color: var(--text); line-height: 1.5; }
+    .dashboard-wrapper { max-width: 1380px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+    .mini-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; }
+    .brand-badge { width: 42px; height: 42px; background: linear-gradient(135deg, var(--purple), rgba(123,44,191,0.4)); border-radius: 14px; display: grid; place-items: center; }
+    .nav-links-dash { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+    .nav-links-dash a { color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500; font-size: 0.85rem; }
+    .nav-links-dash a:hover { color: var(--purple); }
+    .logout-btn { background: rgba(220,53,69,0.2); border: 1px solid #dc3545; padding: 0.5rem 1.2rem; border-radius: 40px; font-weight: 600; cursor: pointer; color: white; }
+    .dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem; }
+    @media (max-width: 860px) { .dashboard-grid { grid-template-columns: 1fr; } }
+    .card-dash { background: rgba(26,26,26,0.7); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.07); border-radius: var(--radius); padding: 1.6rem; box-shadow: var(--shadow); }
+    .section-title { font-size: 1.6rem; font-weight: 700; margin-bottom: 1.2rem; border-left: 4px solid var(--purple); padding-left: 1rem; }
+    .welcome-banner { background: linear-gradient(135deg, rgba(123,44,191,0.2), rgba(123,44,191,0.05)); border-radius: 1rem; padding: 1rem; margin-bottom: 1.5rem; text-align: center; border: 1px solid rgba(123,44,191,0.3); }
+    .stat-number { font-size: 2rem; font-weight: 800; color: #7B2CBF; }
+    .client-list { margin-top: 1rem; max-height: 300px; overflow-y: auto; }
+    .client-item { background: rgba(15,15,15,0.5); border-radius: 1rem; padding: 0.8rem; margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center; transition: 0.2s; }
+    .client-item:hover { background: rgba(123,44,191,0.2); }
+    .footer-dash { margin-top: 2rem; text-align: center; font-size: 0.75rem; color: #aaa; }
+    /* Profile Section */
+    .profile-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .profile-avatar { width: 80px; height: 80px; background: linear-gradient(135deg, #7B2CBF, #4a1a7a); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; color: white; }
+    .profile-info { flex: 1; }
+    .profile-info h3 { font-size: 1.3rem; margin-bottom: 0.2rem; }
+    .profile-info p { color: #aaa; font-size: 0.8rem; }
+    .edit-profile { background: rgba(123,44,191,0.2); border: 1px solid rgba(123,44,191,0.4); padding: 0.4rem 1rem; border-radius: 2rem; cursor: pointer; transition: 0.2s; font-size: 0.8rem; }
+    .edit-profile:hover { background: rgba(123,44,191,0.4); }
+    .profile-details { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+    .detail-item { background: rgba(15,15,15,0.5); border-radius: 0.8rem; padding: 0.6rem; }
+    .detail-label { font-size: 0.7rem; color: #aaa; text-transform: uppercase; letter-spacing: 1px; }
+    .detail-value { font-size: 1rem; font-weight: 600; margin-top: 0.2rem; }
+    /* Edit Profile Modal */
+    .profile-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); backdrop-filter: blur(12px); z-index: 1000; justify-content: center; align-items: center; }
+    .profile-modal.active { display: flex; }
+    .profile-modal-content { background: linear-gradient(135deg, #1a1a2e, #16213e); border-radius: 2rem; padding: 2rem; width: 90%; max-width: 500px; border: 1px solid rgba(123,44,191,0.5); }
+    .profile-modal-content h3 { margin-bottom: 1rem; text-align: center; }
+    .profile-modal-content input, .profile-modal-content textarea, .profile-modal-content select { width: 100%; padding: 0.8rem; margin: 0.5rem 0; background: rgba(15,15,15,0.7); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.8rem; color: white; }
+    .save-profile { background: #7B2CBF; width: 100%; padding: 0.8rem; border: none; border-radius: 2rem; color: white; font-weight: bold; cursor: pointer; margin-top: 1rem; }
+    .close-modal { background: transparent; border: 1px solid rgba(255,255,255,0.2); width: 100%; padding: 0.6rem; border-radius: 2rem; color: #aaa; cursor: pointer; margin-top: 0.5rem; }
+    /* Session Modal */
+    .session-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); backdrop-filter: blur(12px); z-index: 1000; justify-content: center; align-items: center; }
+    .session-modal.active { display: flex; }
+    .session-modal-content { background: linear-gradient(135deg, #1a1a2e, #16213e); border-radius: 2rem; padding: 2rem; width: 90%; max-width: 500px; border: 1px solid rgba(123,44,191,0.5); }
+    .session-modal-content h3 { margin-bottom: 1rem; text-align: center; }
+    .schedule-btn { background: #2e7d32; border: none; padding: 0.3rem 0.8rem; border-radius: 2rem; color: white; cursor: pointer; }
+    .view-btn { background: #7B2CBF; border: none; padding: 0.3rem 0.8rem; border-radius: 2rem; color: white; cursor: pointer; }
+    .action-buttons { display: flex; gap: 0.5rem; }
+    .completed-badge { background: #4caf50; padding: 0.2rem 0.6rem; border-radius: 1rem; font-size: 0.7rem; }
+    .cancelled-badge { background: #f44336; padding: 0.2rem 0.6rem; border-radius: 1rem; font-size: 0.7rem; }
+    .session-item { background: rgba(15,15,15,0.5); border-radius: 1rem; padding: 0.8rem; margin-bottom: 0.5rem; }
+    .session-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.3rem; }
+    .session-client { font-weight: 600; }
+    .session-datetime { font-size: 0.75rem; color: #aaa; }
+    .no-data { text-align: center; color: #aaa; padding: 1rem; }
+    .add-session-btn { background: rgba(123,44,191,0.3); border: 1px solid #7B2CBF; padding: 0.4rem 1rem; border-radius: 2rem; cursor: pointer; margin-top: 0.5rem; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+<div class="dashboard-wrapper">
+  <div class="mini-nav">
+    <div class="brand"><div class="brand-badge">PZ</div><div>PowerZone Gym<br><span>Coach Dashboard</span></div></div>
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <div class="nav-links-dash"><a href="index.html">🏠 Home</a><a href="equipment.html">💪 Equipment</a><a href="coaches.html">👨‍🏫 Coaches</a><a href="nutrition.html">🥗 Nutrition</a><a href="emergency.html">🚨 Emergency</a><a href="about.html">📖 About</a></div>
+      <button id="logoutBtn" class="logout-btn">🚪 Logout</button>
+    </div>
+  </div>
+  <div class="welcome-banner" id="welcomeBanner"><h2>Welcome, Coach <span id="welcomeName">Professional</span>! 👨‍🏫</h2><p id="coachBioText">Manage your clients, track sessions, and help members achieve their goals.</p></div>
+  
+  <!-- PROFILE SECTION -->
+  <div class="card-dash" style="margin-bottom: 1.8rem;">
+    <div class="profile-header">
+      <div class="profile-avatar" id="profileAvatar">👨‍🏫</div>
+      <div class="profile-info">
+        <h3 id="profileName">Coach Name</h3>
+        <p id="profileEmail">coach@powerzone.com</p>
+      </div>
+      <button id="editProfileBtn" class="edit-profile">✏️ Edit Profile</button>
+    </div>
+    <div class="profile-details">
+      <div class="detail-item"><div class="detail-label">🏆 Specialization</div><div class="detail-value" id="profileSpecialization">—</div></div>
+      <div class="detail-item"><div class="detail-label">⏳ Experience</div><div class="detail-value" id="profileExperience">—</div></div>
+      <div class="detail-item"><div class="detail-label">📅 Joined</div><div class="detail-value" id="profileJoined">—</div></div>
+      <div class="detail-item"><div class="detail-label">📧 Email</div><div class="detail-value" id="profileEmailDetail">—</div></div>
+    </div>
+  </div>
+  
+  <div class="dashboard-grid">
+    <div class="card-dash">
+      <h2 class="section-title">📊 Your Stats</h2>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; text-align: center;">
+        <div><div class="stat-number" id="clientCount">0</div><span>Active Clients</span></div>
+        <div><div class="stat-number" id="sessionCount">0</div><span>Total Sessions</span></div>
+        <div><div class="stat-number" id="completedCount">0</div><span>Completed</span></div>
+        <div><div class="stat-number" id="upcomingCount">0</div><span>Upcoming</span></div>
+      </div>
+    </div>
+    <div class="card-dash">
+      <h2 class="section-title">👥 Your Clients</h2>
+      <div id="clientsList" class="client-list"><p class="no-data">Loading client data...</p></div>
+    </div>
+  </div>
+  
+  <div class="card-dash" style="margin-top: 1.5rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+      <h2 class="section-title" style="margin-bottom: 0;">📅 Upcoming Sessions</h2>
+      <button id="addSessionBtn" class="add-session-btn">+ Schedule New Session</button>
+    </div>
+    <div id="sessionsList"><p class="no-data">No sessions scheduled yet.</p></div>
+  </div>
+  <div class="footer-dash">PowerZone Gym • train with intent • Coach Dashboard</div>
+</div>
+
+<!-- Edit Profile Modal -->
+<div id="profileModal" class="profile-modal">
+  <div class="profile-modal-content">
+    <h3>✏️ Edit Coach Profile</h3>
+    <input type="text" id="editFullName" placeholder="Full Name">
+    <input type="email" id="editEmail" placeholder="Email">
+    <input type="text" id="editSpecialization" placeholder="Specialization (e.g., Strength & Power)">
+    <input type="text" id="editExperience" placeholder="Years of Experience">
+    <textarea id="editBio" rows="3" placeholder="Bio / Description"></textarea>
+    <button id="saveProfileBtn" class="save-profile">💾 Save Changes</button>
+    <button id="closeProfileModal" class="close-modal">Cancel</button>
+  </div>
+</div>
+
+<!-- Schedule Session Modal -->
+<div id="sessionModal" class="session-modal">
+  <div class="session-modal-content">
+    <h3>📅 Schedule New Session</h3>
+    <select id="sessionClientSelect">
+      <option value="">Select Client</option>
+    </select>
+    <input type="date" id="sessionDate">
+    <input type="time" id="sessionTime">
+    <input type="text" id="sessionTopic" placeholder="Session Topic (e.g., Chest Day)">
+    <button id="saveSessionBtn" class="save-profile">✅ Schedule Session</button>
+    <button id="closeSessionModal" class="close-modal">Cancel</button>
+  </div>
+</div>
+
+<script>
+  let coachData = null;
+  let allMembers = [];
+  let sessions = [];
+  const POWERZONE_ACCOUNTS_KEY = 'powerzone_accounts';
+
+  function loadMembersFromRegistry() {
+    try {
+      const raw = localStorage.getItem(POWERZONE_ACCOUNTS_KEY);
+      if (!raw) return [];
+      const arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(function (u) { return u && u.role === 'member'; });
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function syncCoachToAccountsRegistry() {
+    if (!coachData || coachData.role !== 'coach' || !coachData.email) return;
+    var list = [];
+    try {
+      var raw = localStorage.getItem(POWERZONE_ACCOUNTS_KEY);
+      if (raw) {
+        var p = JSON.parse(raw);
+        if (Array.isArray(p)) list = p;
+      }
+    } catch (e) {}
+    var em = (coachData.email || '').trim().toLowerCase();
+    var idx = list.findIndex(function (u) {
+      return (u.email || '').trim().toLowerCase() === em && u.role === 'coach';
+    });
+    if (idx >= 0) list[idx] = Object.assign({}, list[idx], coachData);
+    else list.push(coachData);
+    localStorage.setItem(POWERZONE_ACCOUNTS_KEY, JSON.stringify(list));
+  }
+
+  function persistCoachData() {
+    if (!coachData) return;
+    localStorage.setItem('powerzone_user', JSON.stringify(coachData));
+    syncCoachToAccountsRegistry();
+  }
+  
+  // Load sessions from localStorage
+  function loadSessions() {
+    const stored = localStorage.getItem('powerzone_sessions');
+    if (stored) {
+      sessions = JSON.parse(stored);
+    } else {
+      // Create demo sessions
+      sessions = [];
+      const reg = loadMembersFromRegistry();
+      const demoMembers = reg.length > 0 ? reg : getStaticDemoMembers();
+      if (demoMembers.length > 0) {
+        const today = new Date();
+        sessions.push({
+          id: Date.now(),
+          clientId: demoMembers[0].email,
+          clientName: demoMembers[0].fullName,
+          date: new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1).toISOString().split('T')[0],
+          time: '10:00',
+          topic: 'Strength Training',
+          status: 'upcoming'
+        });
+        if (demoMembers[1]) {
+          sessions.push({
+            id: Date.now() + 1,
+            clientId: demoMembers[1].email,
+            clientName: demoMembers[1].fullName,
+            date: new Date(today.getFullYear(), today.getMonth(), today.getDate() + 3).toISOString().split('T')[0],
+            time: '14:30',
+            topic: 'Cardio & Endurance',
+            status: 'upcoming'
+          });
+        }
+        saveSessions();
+      }
+    }
+    updateSessionStats();
+    renderSessions();
+  }
+  
+  function saveSessions() {
+    localStorage.setItem('powerzone_sessions', JSON.stringify(sessions));
+  }
+  
+  function updateSessionStats() {
+    const upcoming = sessions.filter(s => s.status === 'upcoming').length;
+    const completed = sessions.filter(s => s.status === 'completed').length;
+    document.getElementById('upcomingCount').innerText = upcoming;
+    document.getElementById('completedCount').innerText = completed;
+    document.getElementById('sessionCount').innerText = sessions.length;
+  }
+  
+  function renderSessions() {
+    const sessionsDiv = document.getElementById('sessionsList');
+    const upcomingSessions = sessions.filter(s => s.status === 'upcoming').sort((a, b) => new Date(a.date) - new Date(b.date));
+    
+    if (upcomingSessions.length === 0) {
+      sessionsDiv.innerHTML = '<p class="no-data">No upcoming sessions scheduled.</p>';
+      return;
+    }
+    
+    sessionsDiv.innerHTML = '';
+    upcomingSessions.forEach(session => {
+      const sessionDiv = document.createElement('div');
+      sessionDiv.className = 'session-item';
+      sessionDiv.innerHTML = `
+        <div class="session-header">
+          <span class="session-client">${session.clientName}</span>
+          <div class="action-buttons">
+            <button class="schedule-btn" onclick="markCompleted('${session.id}')">✓ Complete</button>
+            <button class="view-btn" onclick="cancelSession('${session.id}')">✗ Cancel</button>
+          </div>
+        </div>
+        <div class="session-datetime">📅 ${formatDate(session.date)} at ${session.time}</div>
+        <div class="session-datetime">📋 Topic: ${session.topic}</div>
+      `;
+      sessionsDiv.appendChild(sessionDiv);
+    });
+  }
+  
+  function formatDate(dateStr) {
+    const date = new Date(dateStr);
+    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+  
+  function markCompleted(sessionId) {
+    const session = sessions.find(s => s.id == sessionId);
+    if (session) {
+      session.status = 'completed';
+      saveSessions();
+      updateSessionStats();
+      renderSessions();
+      renderClients(); // Refresh client list to show updated session count
+      alert(`✅ Session with ${session.clientName} marked as completed!`);
+    }
+  }
+  
+  function cancelSession(sessionId) {
+    if (confirm('Are you sure you want to cancel this session?')) {
+      const session = sessions.find(s => s.id == sessionId);
+      if (session) {
+        session.status = 'cancelled';
+        saveSessions();
+        updateSessionStats();
+        renderSessions();
+        alert(`❌ Session with ${session.clientName} has been cancelled.`);
+      }
+    }
+  }
+  
+  function scheduleSession(clientId, clientName, date, time, topic) {
+    const newSession = {
+      id: Date.now(),
+      clientId: clientId,
+      clientName: clientName,
+      date: date,
+      time: time,
+      topic: topic,
+      status: 'upcoming'
+    };
+    sessions.push(newSession);
+    saveSessions();
+    updateSessionStats();
+    renderSessions();
+    renderClients();
+    alert(`✅ Session scheduled with ${clientName} on ${formatDate(date)} at ${time}`);
+  }
+  
+  function getStaticDemoMembers() {
+    return [
+      { fullName: 'John Doe', email: 'john@email.com', goal: 'Build Muscle', planType: 'simple' },
+      { fullName: 'Sarah Johnson', email: 'sarah@email.com', goal: 'Lose Fat', planType: 'vip' },
+      { fullName: 'Mike Wilson', email: 'mike@email.com', goal: 'Strength', planType: 'simple' }
+    ];
+  }
+  
+  function renderClients() {
+    const members = loadMembersFromRegistry();
+    if (members.length > 0) {
+      allMembers = members;
+    } else {
+      allMembers = getStaticDemoMembers();
+    }
+    
+    document.getElementById('clientCount').innerText = allMembers.length;
+    
+    const clientsDiv = document.getElementById('clientsList');
+    if (allMembers.length === 0) {
+      clientsDiv.innerHTML = '<p class="no-data">No clients assigned yet.</p>';
+      return;
+    }
+    
+    clientsDiv.innerHTML = '';
+    allMembers.forEach(member => {
+      const clientSessions = sessions.filter(s => s.clientId === member.email && s.status === 'upcoming').length;
+      const clientItem = document.createElement('div');
+      clientItem.className = 'client-item';
+      clientItem.innerHTML = `
+        <div>
+          <strong>${member.fullName || 'Member'}</strong><br>
+          <small>${member.goal || 'Fitness'} • ${member.planType?.toUpperCase() || member.plan?.toUpperCase() || 'SIMPLE'}</small><br>
+          <small>📅 ${clientSessions} upcoming sessions</small>
+        </div>
+        <button onclick="openScheduleForClient('${member.email}', '${member.fullName}')" style="background: #7B2CBF; border: none; padding: 0.3rem 0.8rem; border-radius: 2rem; color: white; cursor: pointer;">Schedule</button>
+      `;
+      clientsDiv.appendChild(clientItem);
+    });
+  }
+  
+  function openScheduleForClient(clientId, clientName) {
+    document.getElementById('sessionClientSelect').innerHTML = `<option value="${clientId}">${clientName}</option>`;
+    document.getElementById('sessionDate').value = new Date().toISOString().split('T')[0];
+    document.getElementById('sessionTime').value = '10:00';
+    document.getElementById('sessionTopic').value = 'Training Session';
+    document.getElementById('sessionModal').classList.add('active');
+    
+    // Store current client for scheduling
+    window.currentClientId = clientId;
+    window.currentClientName = clientName;
+  }
+  
+  function loadCoachData() { 
+    if (localStorage.getItem('powerzone_logged_in') !== 'true' || localStorage.getItem('powerzone_role') !== 'coach') {
+      window.location.href = 'login.html';
+      return;
+    }
+    const stored = localStorage.getItem('powerzone_user'); 
+    if (!stored) { window.location.href = 'login.html'; return; } 
+    coachData = JSON.parse(stored); 
+    if (coachData.role !== 'coach') { window.location.href = 'login.html'; return; } 
+    document.getElementById('welcomeName').innerText = coachData.fullName?.split(' ')[0] || 'Coach';
+    document.getElementById('coachBioText').innerText = coachData.bio || 'Professional coach at PowerZone Gym';
+    document.getElementById('profileName').innerText = coachData.fullName || 'Coach Name';
+    document.getElementById('profileEmail').innerText = coachData.email || 'coach@powerzone.com';
+    document.getElementById('profileEmailDetail').innerText = coachData.email || '—';
+    document.getElementById('profileSpecialization').innerText = coachData.specialization || '—';
+    document.getElementById('profileExperience').innerText = coachData.experience || '—';
+    document.getElementById('profileJoined').innerText = coachData.joinDate || 'May 2026';
+    document.getElementById('profileAvatar').innerHTML = coachData.fullName?.charAt(0) || '👨‍🏫';
+    
+    renderClients();
+    loadSessions();
+  }
+  
+  function updateProfile() {
+    if (!coachData) return;
+    coachData.fullName = document.getElementById('editFullName').value.trim();
+    coachData.email = document.getElementById('editEmail').value.trim().toLowerCase();
+    coachData.specialization = document.getElementById('editSpecialization').value;
+    coachData.experience = document.getElementById('editExperience').value;
+    coachData.bio = document.getElementById('editBio').value;
+    persistCoachData();
+    document.getElementById('welcomeName').innerText = coachData.fullName?.split(' ')[0] || 'Coach';
+    document.getElementById('coachBioText').innerText = coachData.bio || 'Professional coach at PowerZone Gym';
+    document.getElementById('profileName').innerText = coachData.fullName;
+    document.getElementById('profileEmail').innerText = coachData.email;
+    document.getElementById('profileEmailDetail').innerText = coachData.email;
+    document.getElementById('profileSpecialization').innerText = coachData.specialization;
+    document.getElementById('profileExperience').innerText = coachData.experience;
+    document.getElementById('profileAvatar').innerHTML = coachData.fullName?.charAt(0) || '👨‍🏫';
+    document.getElementById('profileModal').classList.remove('active');
+    alert('✅ Profile updated successfully!');
+  }
+  
+  function logout() { 
+    localStorage.removeItem('powerzone_logged_in'); 
+    localStorage.removeItem('powerzone_role'); 
+    localStorage.removeItem('powerzone_user_name'); 
+    localStorage.removeItem('powerzone_user_email'); 
+    window.location.href = 'login.html'; 
+  }
+  
+  // Make functions global for onclick buttons
+  window.markCompleted = markCompleted;
+  window.cancelSession = cancelSession;
+  window.openScheduleForClient = openScheduleForClient;
+  
+  document.getElementById('logoutBtn')?.addEventListener('click', logout);
+  document.getElementById('editProfileBtn')?.addEventListener('click', () => {
+    if (coachData) {
+      document.getElementById('editFullName').value = coachData.fullName || '';
+      document.getElementById('editEmail').value = coachData.email || '';
+      document.getElementById('editSpecialization').value = coachData.specialization || '';
+      document.getElementById('editExperience').value = coachData.experience || '';
+      document.getElementById('editBio').value = coachData.bio || '';
+      document.getElementById('profileModal').classList.add('active');
+    }
+  });
+  document.getElementById('saveProfileBtn')?.addEventListener('click', updateProfile);
+  document.getElementById('closeProfileModal')?.addEventListener('click', () => document.getElementById('profileModal').classList.remove('active'));
+  
+  document.getElementById('addSessionBtn')?.addEventListener('click', () => {
+    // Populate client select
+    const clientSelect = document.getElementById('sessionClientSelect');
+    clientSelect.innerHTML = '<option value="">Select Client</option>';
+    allMembers.forEach(member => {
+      const option = document.createElement('option');
+      option.value = member.email;
+      option.textContent = member.fullName;
+      clientSelect.appendChild(option);
+    });
+    document.getElementById('sessionDate').value = new Date().toISOString().split('T')[0];
+    document.getElementById('sessionTime').value = '10:00';
+    document.getElementById('sessionTopic').value = 'Training Session';
+    document.getElementById('sessionModal').classList.add('active');
+  });
+  
+  document.getElementById('saveSessionBtn')?.addEventListener('click', () => {
+    const clientId = document.getElementById('sessionClientSelect').value;
+    const clientName = document.getElementById('sessionClientSelect').options[document.getElementById('sessionClientSelect').selectedIndex]?.text;
+    const date = document.getElementById('sessionDate').value;
+    const time = document.getElementById('sessionTime').value;
+    const topic = document.getElementById('sessionTopic').value;
+    
+    if (!clientId || !clientName || !date || !time) {
+      alert('Please select a client and fill all fields.');
+      return;
+    }
+    
+    scheduleSession(clientId, clientName, date, time, topic);
+    document.getElementById('sessionModal').classList.remove('active');
+  });
+  
+  document.getElementById('closeSessionModal')?.addEventListener('click', () => {
+    document.getElementById('sessionModal').classList.remove('active');
+  });
+  
+  loadCoachData();
+</script>
+</body>
+</html>
